@@ -1,0 +1,112 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>重复文件报告</title><style>
+ body{font-family:-apple-system,'Segoe UI','Microsoft YaHei',sans-serif;margin:0;
+   background:#f6f7fb;color:#1f2430;line-height:1.6}
+ .wrap{max-width:1000px;margin:0 auto;padding:30px 22px 60px}
+ h1{font-size:24px;margin:0 0 4px} .sub{color:#667085;font-size:13px;margin-bottom:22px}
+ .card{background:#fff;border:1px solid #e6e9f0;border-radius:10px;padding:18px 20px;margin-bottom:18px}
+ h2{font-size:16px;margin:0 0 12px}
+ .stat{display:flex;gap:26px;flex-wrap:wrap;margin-bottom:18px}
+ .stat div{background:#fff;border:1px solid #e6e9f0;border-radius:10px;padding:14px 18px;min-width:150px}
+ .stat b{display:block;font-size:22px;color:#1f2430}
+ .stat span{color:#667085;font-size:12px}
+ .grp{border-top:1px solid #f0f2f6;padding:12px 0}
+ .grp:first-child{border-top:none}
+ .keep{font-weight:600;font-size:13px;word-break:break-all}
+ .s{color:#98a2b3;font-size:12px;font-weight:400;margin-left:6px}
+ .dup ul{margin:6px 0 0;padding-left:20px;font-size:13px;color:#475467}
+ .none{color:#98a2b3;font-size:13px}
+ .tip{background:#f0f7ff;border:1px solid #cfe3ff;border-radius:8px;padding:12px 14px;
+   font-size:13px;color:#1c4f8a}
+</style></head><body><div class="wrap">
+<h1>重复文件报告</h1>
+<div class="sub">扫描目录：D:\项目\单据识别录入</div>
+
+<div class="stat">
+  <div><b>6</b><span>组完全重复</span></div>
+  <div><b>11.6 MB</b><span>完全重复可省</span></div>
+  <div><b>4</b><span>组近似重复</span></div>
+  <div><b>1.0 MB</b><span>近似重复可省</span></div>
+</div>
+
+<div class="card"><h2>完全重复（内容一模一样）</h2>
+
+            <div class="grp">
+              <div class="keep">保留：已处理\报销单.pdf
+                <span class="s">5.6 MB</span></div>
+              <div class="dup"><span style="color:#db4437">重复 2 个，可省
+                11.1 MB</span>
+                <ul><li>samples_pdf\三页发票.pdf <span class="s">5.6 MB</span></li><li>已处理\报销单_20261202_105302.pdf <span class="s">5.6 MB</span></li></ul></div>
+            </div>
+            <div class="grp">
+              <div class="keep">保留：已处理\滴滴出行行程报销单.pdf
+                <span class="s">122.6 KB</span></div>
+              <div class="dup"><span style="color:#db4437">重复 1 个，可省
+                122.6 KB</span>
+                <ul><li>真实样本\滴滴出行行程报销单.pdf <span class="s">122.6 KB</span></li></ul></div>
+            </div>
+            <div class="grp">
+              <div class="keep">保留：已处理\滴滴电子发票.pdf
+                <span class="s">86.2 KB</span></div>
+              <div class="dup"><span style="color:#db4437">重复 1 个，可省
+                86.2 KB</span>
+                <ul><li>真实样本\滴滴电子发票.pdf <span class="s">86.2 KB</span></li></ul></div>
+            </div>
+            <div class="grp">
+              <div class="keep">保留：_selfcheck\报销单A.png
+                <span class="s">63.8 KB</span></div>
+              <div class="dup"><span style="color:#db4437">重复 1 个，可省
+                63.8 KB</span>
+                <ul><li>samples_multi\一页贴两张.png <span class="s">63.8 KB</span></li></ul></div>
+            </div>
+            <div class="grp">
+              <div class="keep">保留：已处理\发票A.png
+                <span class="s">51.8 KB</span></div>
+              <div class="dup"><span style="color:#db4437">重复 3 个，可省
+                155.4 KB</span>
+                <ul><li>已处理\发票A_重复.png <span class="s">51.8 KB</span></li><li>samples\01_普通发票.png <span class="s">51.8 KB</span></li><li>已处理\发票A_20261202_105258.png <span class="s">51.8 KB</span></li></ul></div>
+            </div>
+            <div class="grp">
+              <div class="keep">保留：_selfcheck\单张B.png
+                <span class="s">8.3 KB</span></div>
+              <div class="dup"><span style="color:#db4437">重复 1 个，可省
+                8.3 KB</span>
+                <ul><li>samples2\05_定额发票.png <span class="s">8.3 KB</span></li></ul></div>
+            </div></div>
+
+<div class="card"><h2>近似重复（同一张图被压缩/缩放/裁剪过）</h2>
+
+            <div class="grp">
+              <div class="keep">保留：samples2\01_专票_多云明细.png
+                <span class="s">67.9 KB</span></div>
+              <div class="dup"><span style="color:#f4b400">重复 4 个，可省
+                306.1 KB</span>
+                <ul><li>samples_stress\01_专票_多云明细__jpeg35.jpg <span class="s">53.9 KB</span></li><li>samples_stress\01_专票_多云明细__blur1.2.png <span class="s">98.2 KB</span></li><li>samples_stress\01_专票_多云明细__small800.png <span class="s">76.9 KB</span></li><li>samples_stress\01_专票_多云明细__dim_shadow.png <span class="s">77.1 KB</span></li></ul></div>
+            </div>
+            <div class="grp">
+              <div class="keep">保留：samples2\03_普通发票_办公用品.png
+                <span class="s">22.4 KB</span></div>
+              <div class="dup"><span style="color:#f4b400">重复 6 个，可省
+                292.6 KB</span>
+                <ul><li>samples2\07_问题票_合计不符且票号重复.png <span class="s">21.9 KB</span></li><li>samples_stress\03_普通发票_办公用品__rot3.png <span class="s">89.5 KB</span></li><li>samples_stress\03_普通发票_办公用品__jpeg35.jpg <span class="s">28.8 KB</span></li><li>samples_stress\03_普通发票_办公用品__blur1.2.png <span class="s">57.9 KB</span></li><li>samples_stress\03_普通发票_办公用品__small800.png <span class="s">66.8 KB</span></li><li>samples_stress\03_普通发票_办公用品__dim_shadow.png <span class="s">27.5 KB</span></li></ul></div>
+            </div>
+            <div class="grp">
+              <div class="keep">保留：samples2\04_出租车票.png
+                <span class="s">25.2 KB</span></div>
+              <div class="dup"><span style="color:#f4b400">重复 5 个，可省
+                239.3 KB</span>
+                <ul><li>samples_stress\04_出租车票__rot3.png <span class="s">66.4 KB</span></li><li>samples_stress\04_出租车票__jpeg35.jpg <span class="s">15.8 KB</span></li><li>samples_stress\04_出租车票__blur1.2.png <span class="s">42.1 KB</span></li><li>samples_stress\04_出租车票__small800.png <span class="s">85.4 KB</span></li><li>samples_stress\04_出租车票__dim_shadow.png <span class="s">29.7 KB</span></li></ul></div>
+            </div>
+            <div class="grp">
+              <div class="keep">保留：samples2\02_电子发票_住宿.png
+                <span class="s">36.4 KB</span></div>
+              <div class="dup"><span style="color:#f4b400">重复 4 个，可省
+                199.6 KB</span>
+                <ul><li>samples_stress\02_电子发票_住宿__jpeg35.jpg <span class="s">34.9 KB</span></li><li>samples_stress\02_电子发票_住宿__blur1.2.png <span class="s">57.3 KB</span></li><li>samples_stress\02_电子发票_住宿__small800.png <span class="s">64.1 KB</span></li><li>samples_stress\02_电子发票_住宿__dim_shadow.png <span class="s">43.2 KB</span></li></ul></div>
+            </div></div>
+
+<div class="tip">
+本工具<b>只移动、不删除</b>。默认 dry-run，必须显式加 <code>--apply</code> 才会真的搬文件，
+搬走后原件仍在新目录里。近似重复是启发式判断，<b>动手前请人工确认报告</b>。
+</div>
+</div></body></html>

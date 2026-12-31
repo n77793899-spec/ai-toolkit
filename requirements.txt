@@ -1,0 +1,31 @@
+# 这 8 个工具共用的 Python 依赖（Python 3.11+）
+# 安装：python -m pip install -r requirements.txt
+#
+# 注意：CI 不用这个文件。CI 里每个工具只装它自己真正需要的依赖
+# （见 .github/workflows/ci.yml 的 matrix.deps），少装一个包就会红——
+# 这样依赖关系是显式声明的，而不是「全装一遍靠运气」。
+
+# ---- 表格 / 数据 ----
+pandas>=2.0
+openpyxl>=3.1
+numpy>=1.24
+
+# ---- PDF / 图片 ----
+pymupdf>=1.23
+Pillow>=10.0
+
+# ---- 单据识别录入：网页服务 ----
+fastapi>=0.110
+uvicorn>=0.27
+httpx>=0.26          # 接口回归测试用
+openai>=1.10         # 调用视觉大模型（DeepSeek 兼容 OpenAI 协议）
+
+# ---- 本地问答：全离线 ----
+requests>=2.31       # 访问本机 Ollama
+
+# ---- 单据识别录入：图片自动转正（可选，缺失会自动跳过）----
+# tesseract 5.5.3 需要独立安装（Windows: scoop install tesseract），语言包要含 osd
+
+# ---- 本地问答：模型（不属于 pip）----
+# ollama pull nomic-embed-text   # 768 维嵌入
+# ollama pull qwen2.5-7b         # 本地作答

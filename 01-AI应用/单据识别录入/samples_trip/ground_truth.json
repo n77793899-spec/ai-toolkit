@@ -1,0 +1,18 @@
+[
+ {
+  "file": "01_高德式行程单.png",
+  "dtype": "trip",
+  "trip_count": 5,
+  "trip_period": "2026-11-01~2026-11-20",
+  "total": 128.4,
+  "traveler": "13500001111"
+ },
+ {
+  "file": "02_差旅报销汇总单.png",
+  "dtype": "trip",
+  "trip_count": 12,
+  "trip_period": "2026-09-01~2026-09-30",
+  "total": 356.7,
+  "traveler": "张某"
+ }
+]

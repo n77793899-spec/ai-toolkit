@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>简历匹配分析</title>
+<style>
+ body{font-family:-apple-system,'Segoe UI','Microsoft YaHei',sans-serif;margin:0;
+   background:#f6f7fb;color:#1f2430;line-height:1.6}
+ .wrap{max-width:1180px;margin:0 auto;padding:32px 24px 60px}
+ h1{font-size:26px;margin:0 0 6px}
+ .sub{color:#667085;font-size:13px;margin-bottom:24px}
+ .card{background:#fff;border:1px solid #e6e9f0;border-radius:10px;padding:20px;
+   margin-bottom:20px}
+ table{width:100%;border-collapse:collapse;font-size:13px}
+ th{text-align:left;padding:10px 8px;border-bottom:2px solid #e6e9f0;
+   color:#475467;font-weight:600;white-space:nowrap}
+ td{padding:12px 8px;border-bottom:1px solid #f0f2f6;vertical-align:top}
+ td.f{font-weight:600;max-width:210px;word-break:break-all}
+ .num{font-weight:700;font-size:18px;margin-bottom:4px}
+ .have{color:#0f7b3e;max-width:200px}
+ .miss{color:#b42318;max-width:220px}
+ ul{margin:0;padding-left:20px}
+ li{margin:6px 0}
+ .w{color:#98a2b3;font-size:12px;margin-left:8px}
+ .tip{background:#fffaeb;border:1px solid #fedf89;border-radius:8px;padding:12px 14px;
+   font-size:13px;color:#7a5b00}
+</style></head><body><div class="wrap">
+<h1>简历 × JD 匹配分析</h1>
+<div class="sub">简历：简历示例.md　·　对比 3 份 JD　·　
+匹配分 = 技能覆盖率 70% + 文本相似度 30%</div>
+
+<div class="card">
+<table>
+<tr><th>JD</th><th style="width:130px">匹配分</th><th>技能覆盖</th><th>文本相似</th>
+    <th>已具备</th><th>缺口</th><th>学历</th></tr>
+
+        <tr>
+          <td class="f">AI应用_智能体方向.md</td>
+          <td>
+            <div class="num" style="color:#0f9d58">64%</div>
+            <div style="background:#eef1f6;border-radius:4px;height:10px;width:100%"><div style="background:#0f9d58;height:10px;border-radius:4px;width:64%"></div></div>
+          </td>
+          <td>50%</td>
+          <td>98%</td>
+          <td class="have">LLM、Python、RAG、数据处理</td>
+          <td class="miss">Prompt 工程(权重2)、Agent(权重2)、微调(权重2)、向量数据库(权重2)、Git(权重1)、单元测试(权重1)、团队协作(权重1)</td>
+          <td>达标</td>
+        </tr>
+        <tr>
+          <td class="f">AI应用开发_大模型方向.md</td>
+          <td>
+            <div class="num" style="color:#0f9d58">62%</div>
+            <div style="background:#eef1f6;border-radius:4px;height:10px;width:100%"><div style="background:#0f9d58;height:10px;border-radius:4px;width:62%"></div></div>
+          </td>
+          <td>45%</td>
+          <td>100%</td>
+          <td class="have">FastAPI、LLM、Python、RAG、接口开发、文档能力</td>
+          <td class="miss">Flask(权重2)、Docker(权重2)、Linux(权重2)、Prompt 工程(权重2)、Agent(权重2)、微调(权重2)、向量数据库(权重2)、性能优化(权重1)、团队协作(权重1)、业务理解(权重1)</td>
+          <td>达标</td>
+        </tr>
+        <tr>
+          <td class="f">数据分析工程师.md</td>
+          <td>
+            <div class="num" style="color:#f4b400">44%</div>
+            <div style="background:#eef1f6;border-radius:4px;height:10px;width:100%"><div style="background:#f4b400;height:10px;border-radius:4px;width:44%"></div></div>
+          </td>
+          <td>35%</td>
+          <td>65%</td>
+          <td class="have">Python、SQL、数据处理</td>
+          <td class="miss">机器学习(权重3)、深度学习(权重3)、Docker(权重2)、PyTorch(权重2)、TensorFlow(权重2)、CI/CD(权重1)、团队协作(权重1)、业务理解(权重1)</td>
+          <td>不达标（要求硕士）</td>
+        </tr>
+</table>
+</div>
+
+<div class="card">
+<h3 style="margin:0 0 10px;font-size:16px">最常缺失的技能（按出现次数）</h3>
+<ul><li><b>团队协作</b> —— 出现在 3/3 份 JD 里<span class="w">权重 1</span></li><li><b>Prompt 工程</b> —— 出现在 2/3 份 JD 里<span class="w">权重 2</span></li><li><b>Agent</b> —— 出现在 2/3 份 JD 里<span class="w">权重 2</span></li><li><b>微调</b> —— 出现在 2/3 份 JD 里<span class="w">权重 2</span></li><li><b>向量数据库</b> —— 出现在 2/3 份 JD 里<span class="w">权重 2</span></li><li><b>Docker</b> —— 出现在 2/3 份 JD 里<span class="w">权重 2</span></li><li><b>业务理解</b> —— 出现在 2/3 份 JD 里<span class="w">权重 1</span></li><li><b>Git</b> —— 出现在 1/3 份 JD 里<span class="w">权重 1</span></li><li><b>单元测试</b> —— 出现在 1/3 份 JD 里<span class="w">权重 1</span></li><li><b>Flask</b> —— 出现在 1/3 份 JD 里<span class="w">权重 2</span></li><li><b>Linux</b> —— 出现在 1/3 份 JD 里<span class="w">权重 2</span></li><li><b>性能优化</b> —— 出现在 1/3 份 JD 里<span class="w">权重 1</span></li><li><b>机器学习</b> —— 出现在 1/3 份 JD 里<span class="w">权重 3</span></li><li><b>深度学习</b> —— 出现在 1/3 份 JD 里<span class="w">权重 3</span></li><li><b>PyTorch</b> —— 出现在 1/3 份 JD 里<span class="w">权重 2</span></li><li><b>TensorFlow</b> —— 出现在 1/3 份 JD 里<span class="w">权重 2</span></li><li><b>CI/CD</b> —— 出现在 1/3 份 JD 里<span class="w">权重 1</span></li></ul>
+</div>
+
+<div class="tip">
+匹配分是「这份简历对这份 JD 的覆盖程度」，<b>不是录取概率</b>。
+权重来自词表手写，技能词表覆盖不到的新技术会被漏判；
+学历/年限靠正则抽取，写法特殊时会漏。用它定位该补什么，别当分数刷。
+</div>
+</div></body></html>

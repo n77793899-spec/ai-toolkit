@@ -1,0 +1,52 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# ---- 本地真实数据与第三方素材（不进仓库）----
+# 真实票据、行程单、第三方照片、体积巨大的扫描件
+真实样本/
+_thirdparty_demo/
+samples_pdf/
+已处理/
+备份/
+归档/
+
+# ---- 运行产物与缓存 ----
+输出/
+_测试产物/
+_selfcheck/
+缓存/
+cache/
+索引/
+logs/
+*.log
+*.bak
+*.tmp
+临时/
+report_*.html
+events.sqlite
+*.sqlite
+*.sqlite3
+*.db
+*.wav
+
+# ---- 凭据与本地配置 ----
+.env
+.env.*
+!.env.example
+secrets.json
+config.local.*
+cookies.json
+*.pem
+*.key
+
+# ---- 编辑器 / 系统 ----
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
