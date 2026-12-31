@@ -1,0 +1,106 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # 每个工具一个档位：只装这个工具真正需要的依赖，
+  # 断言条数与本地登记值完全一致（少一条就红——防「绿着少跑」）。
+  test:
+    name: ${{ matrix.tool }} / py${{ matrix.python }}
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - tool: 单据识别录入
+            python: '3.11'
+            deps: 'numpy Pillow pymupdf openpyxl httpx openai'
+            expect: 88
+          - tool: 本地问答
+            python: '3.11'
+            deps: 'numpy requests'
+            expect: 28
+          - tool: 表格助手
+            python: '3.11'
+            deps: 'numpy pandas openpyxl'
+            expect: 35
+          - tool: PDF工具箱
+            python: '3.11'
+            deps: 'Pillow pymupdf'
+            expect: 37
+          - tool: 报表生成器
+            python: '3.11'
+            deps: 'numpy pandas openpyxl'
+            expect: 40
+          - tool: 重复文件清理
+            python: '3.11'
+            deps: 'numpy Pillow'
+            expect: 40
+          - tool: 备份工具
+            python: '3.11'
+            deps: ''
+            expect: 40
+          - tool: 简历匹配
+            python: '3.11'
+            deps: ''
+            expect: 43
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: 安装该工具的最小依赖
+        if: matrix.deps != ''
+        run: python -m pip install --disable-pip-version-check -q ${{ matrix.deps }}
+
+      - name: 零依赖档位自证（不装任何第三方包也能跑）
+        if: matrix.deps == ''
+        run: python -c "import sys, importlib.util as u; third=[m for m in ('pandas','numpy','PIL','fitz','openpyxl','requests','httpx','openai') if u.find_spec(m)]; print('已加载第三方模块:', third); sys.exit(1 if third else 0)"
+
+      - name: 跑测试并断言条数
+        run: python scripts/run_tool_tests.py --tool "${{ matrix.tool }}" --expect ${{ matrix.expect }}
+
+  # 全量档位：换 Python 版本再跑一遍 351 条，确认不挑版本
+  compat:
+    name: 全量 8 工具 / py3.12
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 安装全部依赖
+        run: python -m pip install --disable-pip-version-check -q numpy pandas Pillow pymupdf openpyxl requests httpx openai
+
+      - name: 跑全部 351 条断言
+        run: python scripts/run_tool_tests.py --all
+
+  # 仓库卫生：密钥 / 隐私 / 大文件 / 真实样本目录
+  scan:
+    name: 密钥与隐私扫描
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 扫描
+        run: python scripts/secret_scan.py
