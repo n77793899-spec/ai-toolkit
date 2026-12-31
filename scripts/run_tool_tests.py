@@ -50,9 +50,14 @@ def run_one(cat: str, proj: str, expect: int) -> tuple[int, int, str]:
     if not test_file.exists():
         print(f"[FAIL] {proj}: 找不到 {test_file}")
         return 0, 1, "测试文件不存在"
+    # Windows 上控制台默认代码页不是 UTF-8，子进程打印中文会 UnicodeEncodeError 崩掉，
+    # 导致一条断言都没跑到。这里强制子进程用 UTF-8 输出。
+    env = dict(os.environ)
+    env["PYTHONIOENCODING"] = "utf-8"
+    env["PYTHONUTF8"] = "1"
     p = subprocess.run([sys.executable, "test_core.py"], cwd=work,
                        capture_output=True, text=True, encoding="utf-8",
-                       errors="replace", timeout=900)
+                       errors="replace", timeout=900, env=env)
     out = (p.stdout or "") + (p.stderr or "")
     passed = len(PASS_RE.findall(out))
     failed = len(FAIL_RE.findall(out))
@@ -105,8 +110,12 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    try:
-        sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # type: ignore[attr-defined]
-    except Exception:
-        pass
+    # 本机控制台默认代码页不是 UTF-8 时，直接 print 中文会崩；先切到 UTF-8 再干活
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
+    os.environ.setdefault("PYTHONIOENCODING", "utf-8")
+    os.environ.setdefault("PYTHONUTF8", "1")
     raise SystemExit(main())
