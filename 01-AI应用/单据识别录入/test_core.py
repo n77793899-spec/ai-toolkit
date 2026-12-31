@@ -367,6 +367,7 @@ finally:
 
 # 置信度太低时不转——宁可不动，也不能把好图转坏
 _orig_run = core.subprocess.run
+_orig_tess2 = core.TESS
 
 
 def _fake_run(stdout: bytes):
@@ -374,6 +375,11 @@ def _fake_run(stdout: bytes):
 
 
 try:
+    # 这里测的是「阈值与角度判断」这段逻辑，不是 tesseract 本身：
+    # 把 TESS 指向一个假路径，让函数走完（已被替换的）subprocess 调用。
+    # 否则没装 tesseract 的环境会在函数入口就短路返回 (0, 0.0)，断言就名存实亡。
+    core.TESS = _orig_tess2 or 'tesseract'
+
     core.subprocess.run = _fake_run(
         b'Orientation in degrees: 90\nRotate: 90\nOrientation confidence: 0.8\n')
     _deg_low, _conf_low = core._osd_rotate(Image.new('RGB', (60, 40), 'white'))
@@ -390,6 +396,7 @@ try:
     check('非法角度(45°)不转', _deg_bad == 0, f'deg={_deg_bad}')
 finally:
     core.subprocess.run = _orig_run
+    core.TESS = _orig_tess2
 
 print()
 if fails:
